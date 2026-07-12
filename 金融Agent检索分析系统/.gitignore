@@ -3,10 +3,16 @@ backend/.env
 frontend/.env.local
 frontend/.env.*.local
 
+# 数据库文件
+backend/data/
+
 # Python 虚拟环境
 venv/
 __pycache__/
 *.pyc
+
+# 测试文件（可能包含硬编码的 Key）
+test_*.py
 
 # Node.js
 node_modules/
