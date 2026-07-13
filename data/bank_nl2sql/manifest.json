@@ -1,0 +1,35 @@
+{
+  "dataset": "bank_nl2sql_development",
+  "version": "1.0.0",
+  "source_file": "基于大模型与NL2SQL的银行业智能问数系统构建与应用_数据集.xlsx",
+  "source_sha256": "c3b810a4938fefc77a5c834c4c6857bec7f67162c4160abd9f66d9dd6018703c",
+  "counts": {
+    "organizations": 13,
+    "metrics": 21,
+    "derived_dimensions": 10,
+    "metric_values": 132678,
+    "questions": 200
+  },
+  "date_range": {
+    "min": "2024-12-31",
+    "max": "2026-04-30"
+  },
+  "question_splits": {
+    "测试集": 40,
+    "训练集": 120,
+    "验证集": 40
+  },
+  "question_difficulties": {
+    "复杂": 60,
+    "普通": 100,
+    "简单": 40
+  },
+  "files": {
+    "organizations.csv": "056cf8d279f88d257061320b5ea6cedc7ff9f39f01e3217dcd2e63a996d71ba8",
+    "metrics.csv": "1020a9ffcb1aa4ec8607c6ededd73389361db1ca0eb35ebd2f499f53372c3b77",
+    "derived_dimensions.csv": "e01afcde06858d47335fec7a1c222d5dbbdb5e40c3a4fe0eece8346b172e8404",
+    "metric_values.csv.gz": "da2b195583d24e2c18cdd467e3dd661f6dbbde96c8e864e6d62eaafafcfdaa15",
+    "questions.csv": "950a9b3f93bb6bfaacdad5be41e85f947b545d0027d6c2be851ab120d60a2555",
+    "semantic_catalog.json": "0331c4b787f702ab74eb70b0247de849b3082852d64c12ff3feaf01762a53208"
+  }
+}

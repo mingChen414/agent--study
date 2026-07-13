@@ -1,0 +1,269 @@
+{
+  "version": "bank_metrics_v1",
+  "dialect": "sqlite",
+  "query_database": "sql_agent_dev.db",
+  "allowed_objects": [
+    "organizations",
+    "metrics",
+    "metric_values",
+    "v_metric_values"
+  ],
+  "evaluation_only_files": [
+    "questions.csv"
+  ],
+  "relationships": [
+    "metric_values.organization_code = organizations.organization_code",
+    "metric_values.metric_code = metrics.metric_code"
+  ],
+  "rules": {
+    "latest": "当前筛选范围内最大 data_date",
+    "province_average": "同一日期、同一指标下 13 家机构的算术平均值",
+    "lower_is_better_metrics": [
+      "ZB012",
+      "ZB013",
+      "ZB017"
+    ],
+    "growth_rate_not_supported_for": [
+      "ZB012",
+      "ZB013",
+      "ZB015",
+      "ZB016",
+      "ZB017"
+    ],
+    "better_performance": "排名前三",
+    "worse_performance": "排名后四"
+  },
+  "metrics": [
+    {
+      "metric_code": "ZB001",
+      "metric_name": "各项存款余额",
+      "metric_definition": "指机构吸收的全部存款期末余额，包括对公存款和个人存款，反映机构资金来源总规模",
+      "unit": "亿元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB002",
+      "metric_name": "各项贷款余额",
+      "metric_definition": "指机构发放的全部贷款期末余额，包括对公贷款和个人贷款，反映机构信贷投放总规模",
+      "unit": "亿元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB003",
+      "metric_name": "对公存款余额",
+      "metric_definition": "指机构吸收的企业、机关团体等单位存款期末余额，是机构低成本、稳定性负债的核心来源",
+      "unit": "亿元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB004",
+      "metric_name": "个人存款余额",
+      "metric_definition": "指机构吸收的个人储蓄存款期末余额，包括活期和定期储蓄存款",
+      "unit": "亿元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB005",
+      "metric_name": "对公贷款余额",
+      "metric_definition": "指向企业、事业单位等发放的贷款期末余额，是机构服务实体经济的重要体现",
+      "unit": "亿元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB006",
+      "metric_name": "个人贷款余额",
+      "metric_definition": "指向个人发放的贷款期末余额，包括住房按揭、消费贷和经营性贷款等",
+      "unit": "亿元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB007",
+      "metric_name": "中间业务收入",
+      "metric_definition": "指机构通过代理、结算、托管、咨询等非利差业务实现的收入，不含利息收入",
+      "unit": "万元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB008",
+      "metric_name": "净利息收入",
+      "metric_definition": "指机构利息收入减去利息支出后的净额，是传统存贷业务的核心盈利来源",
+      "unit": "万元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB009",
+      "metric_name": "营业收入",
+      "metric_definition": "指机构经营活动中实现的全部收入，含净利息收入、中间业务收入和投资收益等",
+      "unit": "万元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB010",
+      "metric_name": "营业支出",
+      "metric_definition": "指机构经营活动中发生的全部支出，含业务管理费、资产减值损失和税金等",
+      "unit": "万元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB011",
+      "metric_name": "净利润",
+      "metric_definition": "指营业收入扣除营业支出和所得税后的最终盈利，综合反映机构经营成果",
+      "unit": "万元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB012",
+      "metric_name": "成本收入比",
+      "metric_definition": "指营业支出与营业收入的比值，反映成本管控效率，数值越低说明经营效率越高",
+      "unit": "%",
+      "is_ratio": true,
+      "ranking_direction": "asc",
+      "supports_growth_rate": false
+    },
+    {
+      "metric_code": "ZB013",
+      "metric_name": "不良贷款率",
+      "metric_definition": "指不良贷款余额占各项贷款余额的比例，是衡量信贷资产质量的核心指标，监管要求低于5%",
+      "unit": "%",
+      "is_ratio": true,
+      "ranking_direction": "asc",
+      "supports_growth_rate": false
+    },
+    {
+      "metric_code": "ZB014",
+      "metric_name": "不良贷款余额",
+      "metric_definition": "指按五级分类认定的次级、可疑和损失类贷款余额，反映机构信用风险暴露程度",
+      "unit": "亿元",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB015",
+      "metric_name": "拨备覆盖率",
+      "metric_definition": "指贷款损失准备金与不良贷款余额的比率，反映风险抵补能力，监管要求不低于150%",
+      "unit": "%",
+      "is_ratio": true,
+      "ranking_direction": "desc",
+      "supports_growth_rate": false
+    },
+    {
+      "metric_code": "ZB016",
+      "metric_name": "资本充足率",
+      "metric_definition": "指资本净额与风险加权资产的比率，反映资本充足水平，监管要求不低于10.5%",
+      "unit": "%",
+      "is_ratio": true,
+      "ranking_direction": "desc",
+      "supports_growth_rate": false
+    },
+    {
+      "metric_code": "ZB017",
+      "metric_name": "逾期贷款率",
+      "metric_definition": "指逾期贷款余额占各项贷款余额的比例，反映贷款按期回收情况，数值越低越好",
+      "unit": "%",
+      "is_ratio": true,
+      "ranking_direction": "asc",
+      "supports_growth_rate": false
+    },
+    {
+      "metric_code": "ZB018",
+      "metric_name": "员工人数",
+      "metric_definition": "指机构在岗正式员工总数，反映人力资源规模",
+      "unit": "人",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB019",
+      "metric_name": "网点数量",
+      "metric_definition": "指机构下辖营业网点总数，含支行、分理处等物理渠道，反映服务覆盖面",
+      "unit": "个",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB020",
+      "metric_name": "个人客户数",
+      "metric_definition": "指机构服务的个人客户（含借记卡持卡人）总数，反映零售客群基础",
+      "unit": "户",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    },
+    {
+      "metric_code": "ZB021",
+      "metric_name": "对公客户数",
+      "metric_definition": "指机构服务的企业及机构客户总数，反映对公客群基础",
+      "unit": "户",
+      "is_ratio": false,
+      "ranking_direction": "desc",
+      "supports_growth_rate": true
+    }
+  ],
+  "derived_dimensions": [
+    {
+      "dimension_name": "较年初",
+      "definition": "当日值 - 2024年12月31日值"
+    },
+    {
+      "dimension_name": "较上季",
+      "definition": "当日值 - 上季度末值"
+    },
+    {
+      "dimension_name": "较上月",
+      "definition": "当日值 - 上月月末值"
+    },
+    {
+      "dimension_name": "较同期",
+      "definition": "当日值 - 去年同期值"
+    },
+    {
+      "dimension_name": "全省均值",
+      "definition": "13家机构当日值的算数平均值"
+    },
+    {
+      "dimension_name": "排名",
+      "definition": "不良贷款率/逾期贷款率/成本收入比按从低到高排名（越低越好），其余按从高到低排名，使用rank算法"
+    },
+    {
+      "dimension_name": "增量",
+      "definition": "当日值 - 比较日值"
+    },
+    {
+      "dimension_name": "增幅",
+      "definition": "(当日值-比较日值)/比较日值×100%，比率类指标（ZB012/013/015/016/017）不做增幅计算"
+    },
+    {
+      "dimension_name": "表现较好",
+      "definition": "前三"
+    },
+    {
+      "dimension_name": "表现较差",
+      "definition": "后四"
+    }
+  ]
+}
