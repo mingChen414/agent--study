@@ -26,6 +26,7 @@
 | `metric_values.csv.gz` | 规范化指标事实表；gzip 压缩的 UTF-8 CSV |
 | `questions.csv` | 训练/验证/测试问题及预期答案，仅用于评测，不导入查询数据库 |
 | `semantic_catalog.json` | SQL Agent 可用对象、Join 和业务语义规则 |
+| `semantic_aliases.json` | 人工维护的指标、机构和派生维度同义词；不由源工作簿自动生成 |
 | `manifest.json` | 版本、来源哈希、数据量和各文件 SHA-256 |
 
 源工作簿中的 `指标名称` 在事实表内属于冗余字段，规范化时已移除，以 `metric_code` 关联 `metrics.csv`。所有指标值均保留为数值，单位由指标维表提供。
@@ -60,6 +61,10 @@ python scripts/build_bank_nl2sql_dataset.py `
 ```
 
 重新生成后必须核对 `manifest.json`，并重新运行数据库加载与测试。
+
+`semantic_aliases.json` 属于应用层受控语义配置，不属于原始数据集的生成物，
+重新构建数据集时会保留。新增别名必须经过唯一性和目标编码校验，不能让同一
+别名静默指向多个标准实体。
 
 ## 数据边界
 

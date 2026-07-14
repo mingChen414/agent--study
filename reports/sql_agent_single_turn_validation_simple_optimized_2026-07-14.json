@@ -1,0 +1,644 @@
+{
+  "evaluation": "single-turn-sql-agent/simple/v1",
+  "created_at": "2026-07-14T20:37:00+08:00",
+  "dataset": "data\\bank_nl2sql\\questions.csv",
+  "filters": {
+    "splits": [
+      "验证集"
+    ],
+    "difficulty": "简单"
+  },
+  "case_count": 8,
+  "duration_ms": 30488,
+  "records": [
+    {
+      "question_id": "VAL-S-01",
+      "split": "验证集",
+      "difficulty": "简单",
+      "question": "江苏省B市农商行在2025年3月末的对公存款余额是多少？",
+      "expected_answer": "20.97亿元",
+      "elapsed_ms": 6787,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "江苏省B市农商行在2025年3月末的对公存款余额是多少？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "对公存款余额",
+            "metric_code": "ZB003",
+            "metric_name": "对公存款余额",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省B市农商行",
+            "organization_code": "ORG002",
+            "organization_name": "江苏省B市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2025年3月末",
+          "resolution": "normalized",
+          "mode": "range",
+          "start_date": "2025-03-01",
+          "end_date": "2025-03-31",
+          "granularity": "month",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "point_value",
+          "comparison_type": "none",
+          "ranking_direction": null,
+          "top_n": null,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value"
+        ],
+        "rows": [
+          {
+            "data_date": "2025-03-31",
+            "organization_code": "ORG002",
+            "organization_name": "江苏省B市农商行",
+            "metric_code": "ZB003",
+            "metric_name": "对公存款余额",
+            "unit": "亿元",
+            "metric_value": 20.97
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "VAL-S-02",
+      "split": "验证集",
+      "difficulty": "简单",
+      "question": "查一下江苏省H市农商行2026年1月10日的营业支出。",
+      "expected_answer": "60.28万元",
+      "elapsed_ms": 2671,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "查一下江苏省H市农商行2026年1月10日的营业支出。",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "营业支出",
+            "metric_code": "ZB010",
+            "metric_name": "营业支出",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省H市农商行",
+            "organization_code": "ORG008",
+            "organization_name": "江苏省H市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2026年1月10日",
+          "resolution": "normalized",
+          "mode": "point",
+          "start_date": "2026-01-10",
+          "end_date": "2026-01-10",
+          "granularity": "day",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "point_value",
+          "comparison_type": "none",
+          "ranking_direction": null,
+          "top_n": null,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value"
+        ],
+        "rows": [
+          {
+            "data_date": "2026-01-10",
+            "organization_code": "ORG008",
+            "organization_name": "江苏省H市农商行",
+            "metric_code": "ZB010",
+            "metric_name": "营业支出",
+            "unit": "万元",
+            "metric_value": 60.28
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "VAL-S-03",
+      "split": "验证集",
+      "difficulty": "简单",
+      "question": "江苏省D市农商行2025年8月15日，对公贷款占各项贷款的比例？",
+      "expected_answer": "53.85%",
+      "elapsed_ms": 2873,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "江苏省D市农商行2025年8月15日，对公贷款占各项贷款的比例？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "对公贷款",
+            "metric_code": "ZB005",
+            "metric_name": "对公贷款余额",
+            "resolution": "synonym",
+            "candidates": []
+          },
+          {
+            "raw_text": "各项贷款",
+            "metric_code": "ZB002",
+            "metric_name": "各项贷款余额",
+            "resolution": "synonym",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省D市农商行",
+            "organization_code": "ORG004",
+            "organization_name": "江苏省D市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2025年8月15日",
+          "resolution": "normalized",
+          "mode": "point",
+          "start_date": "2025-08-15",
+          "end_date": "2025-08-15",
+          "granularity": "day",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "point_value",
+          "comparison_type": "none",
+          "ranking_direction": null,
+          "top_n": null,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value"
+        ],
+        "rows": [
+          {
+            "data_date": "2025-08-15",
+            "organization_code": "ORG004",
+            "organization_name": "江苏省D市农商行",
+            "metric_code": "ZB002",
+            "metric_name": "各项贷款余额",
+            "unit": "亿元",
+            "metric_value": 44.16
+          },
+          {
+            "data_date": "2025-08-15",
+            "organization_code": "ORG004",
+            "organization_name": "江苏省D市农商行",
+            "metric_code": "ZB005",
+            "metric_name": "对公贷款余额",
+            "unit": "亿元",
+            "metric_value": 23.78
+          }
+        ],
+        "row_count": 2,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "VAL-S-04",
+      "split": "验证集",
+      "difficulty": "简单",
+      "question": "江苏省F市农商行2025年11月20日，净利润率多少？",
+      "expected_answer": "49.69%",
+      "elapsed_ms": 2785,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "江苏省F市农商行2025年11月20日，净利润率多少？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "净利润率",
+            "metric_code": "ZB011",
+            "metric_name": "净利润",
+            "resolution": "fuzzy",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省F市农商行",
+            "organization_code": "ORG006",
+            "organization_name": "江苏省F市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2025年11月20日",
+          "resolution": "normalized",
+          "mode": "point",
+          "start_date": "2025-11-20",
+          "end_date": "2025-11-20",
+          "granularity": "day",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "point_value",
+          "comparison_type": "none",
+          "ranking_direction": null,
+          "top_n": null,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value"
+        ],
+        "rows": [
+          {
+            "data_date": "2025-11-20",
+            "organization_code": "ORG006",
+            "organization_name": "江苏省F市农商行",
+            "metric_code": "ZB011",
+            "metric_name": "净利润",
+            "unit": "万元",
+            "metric_value": 239.82
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "VAL-S-05",
+      "split": "验证集",
+      "difficulty": "简单",
+      "question": "2026年2月底，江苏省J市农商行和江苏省L市农商行谁的不良率更低？",
+      "expected_answer": "江苏省J市农商行（0.77%）",
+      "elapsed_ms": 2951,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "2026年2月底，江苏省J市农商行和江苏省L市农商行谁的不良率更低？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "不良率",
+            "metric_code": "ZB013",
+            "metric_name": "不良贷款率",
+            "resolution": "synonym",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省J市农商行",
+            "organization_code": "ORG010",
+            "organization_name": "江苏省J市农商行",
+            "resolution": "exact",
+            "candidates": []
+          },
+          {
+            "raw_text": "江苏省L市农商行",
+            "organization_code": "ORG012",
+            "organization_name": "江苏省L市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2026年2月底",
+          "resolution": "normalized",
+          "mode": "range",
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28",
+          "granularity": "month",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "ranking",
+          "comparison_type": "none",
+          "ranking_direction": "lowest",
+          "top_n": 1,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value",
+          "rank"
+        ],
+        "rows": [
+          {
+            "data_date": "2026-02-28",
+            "organization_code": "ORG010",
+            "organization_name": "江苏省J市农商行",
+            "metric_code": "ZB013",
+            "metric_name": "不良贷款率",
+            "unit": "%",
+            "metric_value": 0.77,
+            "rank": 1
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "VAL-S-06",
+      "split": "验证集",
+      "difficulty": "简单",
+      "question": "2026年4月15日，江苏省C市农商行和江苏省G市农商行的资本充足率谁更高？",
+      "expected_answer": "江苏省G市农商行（12.06%）",
+      "elapsed_ms": 4306,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "2026年4月15日，江苏省C市农商行和江苏省G市农商行的资本充足率谁更高？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "资本充足率",
+            "metric_code": "ZB016",
+            "metric_name": "资本充足率",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省C市农商行",
+            "organization_code": "ORG003",
+            "organization_name": "江苏省C市农商行",
+            "resolution": "exact",
+            "candidates": []
+          },
+          {
+            "raw_text": "江苏省G市农商行",
+            "organization_code": "ORG007",
+            "organization_name": "江苏省G市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2026年4月15日",
+          "resolution": "normalized",
+          "mode": "point",
+          "start_date": "2026-04-15",
+          "end_date": "2026-04-15",
+          "granularity": "day",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "ranking",
+          "comparison_type": "none",
+          "ranking_direction": "highest",
+          "top_n": 1,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value",
+          "rank"
+        ],
+        "rows": [
+          {
+            "data_date": "2026-04-15",
+            "organization_code": "ORG007",
+            "organization_name": "江苏省G市农商行",
+            "metric_code": "ZB016",
+            "metric_name": "资本充足率",
+            "unit": "%",
+            "metric_value": 12.06,
+            "rank": 1
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "VAL-S-07",
+      "split": "验证集",
+      "difficulty": "简单",
+      "question": "2025年6月底，13家农商行中个人存款余额最高的是哪家？",
+      "expected_answer": "江苏省G市农商行，71.02亿元",
+      "elapsed_ms": 2628,
+      "status": "needs_clarification",
+      "message": "暂时无法识别机构“13家农商行”，请换用完整机构名称。",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "2025年6月底，13家农商行中个人存款余额最高的是哪家？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "个人存款余额",
+            "metric_code": "ZB004",
+            "metric_name": "个人存款余额",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "13家农商行",
+            "organization_code": null,
+            "organization_name": null,
+            "resolution": "unresolved",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2025年6月底",
+          "resolution": "normalized",
+          "mode": "range",
+          "start_date": "2025-06-01",
+          "end_date": "2025-06-30",
+          "granularity": "month",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "ranking",
+          "comparison_type": "none",
+          "ranking_direction": "highest",
+          "top_n": 1,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": true,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [
+            "organization"
+          ],
+          "question": "暂时无法识别机构“13家农商行”，请换用完整机构名称。"
+        },
+        "unsupported_reason": null
+      },
+      "result": null
+    },
+    {
+      "question_id": "VAL-S-08",
+      "split": "验证集",
+      "difficulty": "简单",
+      "question": "2025年底，对公客户数超过全省均值的有几家？",
+      "expected_answer": "5家",
+      "elapsed_ms": 5486,
+      "status": "failed",
+      "message": "intent model JSON does not match the required schema",
+      "error_code": "RESPONSE_INVALID",
+      "retryable": false,
+      "intent": null,
+      "result": null
+    }
+  ]
+}

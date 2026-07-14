@@ -45,6 +45,13 @@ BOCHA_API_KEY = os.getenv("BOCHA_API_KEY", "")
 
 # ==================== SQL Agent 配置 ====================
 
+# 仓库根目录下的版本化银行业务语义目录。和数据库路径一样，这个路径只能
+# 由服务端配置，不能由 HTTP 请求或模型工具参数覆盖。
+SEMANTIC_CATALOG_PATH = os.getenv(
+    "SEMANTIC_CATALOG_PATH",
+    str(backend_dir.parent / "data" / "bank_nl2sql" / "semantic_catalog.json"),
+)
+
 # 银行业 NL2SQL 开发数据库（由 scripts/load_sql_agent_dev_db.py 生成）
 SQL_AGENT_DB_PATH = os.getenv(
     "SQL_AGENT_DB_PATH",

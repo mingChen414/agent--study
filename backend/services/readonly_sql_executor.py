@@ -13,9 +13,10 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 from time import monotonic
-from typing import Any, Sequence
+from typing import TYPE_CHECKING, Any, Sequence
 
-from backend.security.models import ValidatedQuery
+if TYPE_CHECKING:
+    from backend.security.models import ValidatedQuery
 
 
 # 第一版银行指标开发库允许访问的业务对象。控制面表和 sqlite_* 不在这里，
@@ -163,6 +164,10 @@ class ReadOnlySqlExecutor:
         任何校验、授权、超时或数据库错误都不会把原始 SQLite 错误直接返回
         给普通调用者，避免利用错误信息探测内部对象。
         """
+
+        # 延迟导入打破 services 与 security 包初始化时的循环依赖；运行到
+        # execute 时两个模块都已完成加载，类型检查仍然有效。
+        from backend.security.models import ValidatedQuery
 
         if not isinstance(query, ValidatedQuery):
             raise TypeError("executor only accepts ValidatedQuery")

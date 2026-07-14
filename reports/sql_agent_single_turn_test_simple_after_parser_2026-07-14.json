@@ -1,0 +1,525 @@
+{
+  "evaluation": "single-turn-sql-agent/simple/v1",
+  "created_at": "2026-07-14T20:02:41+08:00",
+  "dataset": "data\\bank_nl2sql\\questions.csv",
+  "filters": {
+    "splits": [
+      "测试集"
+    ],
+    "difficulty": "简单"
+  },
+  "case_count": 8,
+  "duration_ms": 29794,
+  "records": [
+    {
+      "question_id": "TST-S-01",
+      "split": "测试集",
+      "difficulty": "简单",
+      "question": "江苏省E市农商行2025年4月底的不良贷款余额是多少？",
+      "expected_answer": "0.68亿元",
+      "elapsed_ms": 3651,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "江苏省E市农商行2025年4月底的不良贷款余额是多少？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "不良贷款余额",
+            "metric_code": "ZB014",
+            "metric_name": "不良贷款余额",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省E市农商行",
+            "organization_code": "ORG005",
+            "organization_name": "江苏省E市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2025年4月底",
+          "resolution": "normalized",
+          "mode": "range",
+          "start_date": "2025-04-01",
+          "end_date": "2025-04-30",
+          "granularity": "month",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "point_value",
+          "comparison_type": "none",
+          "ranking_direction": null,
+          "top_n": null,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value"
+        ],
+        "rows": [
+          {
+            "data_date": "2025-04-30",
+            "organization_code": "ORG005",
+            "organization_name": "江苏省E市农商行",
+            "metric_code": "ZB014",
+            "metric_name": "不良贷款余额",
+            "unit": "亿元",
+            "metric_value": 0.68
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "TST-S-02",
+      "split": "测试集",
+      "difficulty": "简单",
+      "question": "江苏省I市农商行2025年9月末有多少个网点？",
+      "expected_answer": "16.0个",
+      "elapsed_ms": 3497,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "江苏省I市农商行2025年9月末有多少个网点？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "网点",
+            "metric_code": "ZB019",
+            "metric_name": "网点数量",
+            "resolution": "fuzzy",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省I市农商行",
+            "organization_code": "ORG009",
+            "organization_name": "江苏省I市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2025年9月末",
+          "resolution": "normalized",
+          "mode": "range",
+          "start_date": "2025-09-01",
+          "end_date": "2025-09-30",
+          "granularity": "month",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "point_value",
+          "comparison_type": "none",
+          "ranking_direction": null,
+          "top_n": null,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value"
+        ],
+        "rows": [
+          {
+            "data_date": "2025-09-30",
+            "organization_code": "ORG009",
+            "organization_name": "江苏省I市农商行",
+            "metric_code": "ZB019",
+            "metric_name": "网点数量",
+            "unit": "个",
+            "metric_value": 16.0
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "TST-S-03",
+      "split": "测试集",
+      "difficulty": "简单",
+      "question": "江苏省M市农商行2025年12月15日，逾期贷款率是多少？",
+      "expected_answer": "0.99%",
+      "elapsed_ms": 3430,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "江苏省M市农商行2025年12月15日，逾期贷款率是多少？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "逾期贷款率",
+            "metric_code": "ZB017",
+            "metric_name": "逾期贷款率",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省M市农商行",
+            "organization_code": "ORG013",
+            "organization_name": "江苏省M市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2025年12月15日",
+          "resolution": "normalized",
+          "mode": "point",
+          "start_date": "2025-12-15",
+          "end_date": "2025-12-15",
+          "granularity": "day",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "point_value",
+          "comparison_type": "none",
+          "ranking_direction": null,
+          "top_n": null,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value"
+        ],
+        "rows": [
+          {
+            "data_date": "2025-12-15",
+            "organization_code": "ORG013",
+            "organization_name": "江苏省M市农商行",
+            "metric_code": "ZB017",
+            "metric_name": "逾期贷款率",
+            "unit": "%",
+            "metric_value": 0.99
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "TST-S-04",
+      "split": "测试集",
+      "difficulty": "简单",
+      "question": "江苏省A市农商行2026年1月底，中间业务收入占营业收入比重？",
+      "expected_answer": "63.56%",
+      "elapsed_ms": 2293,
+      "status": "needs_clarification",
+      "message": "“中间业务收入占营业收入比重”可能指中间业务收入、营业收入，请选择一个指标。",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "江苏省A市农商行2026年1月底，中间业务收入占营业收入比重？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "中间业务收入占营业收入比重",
+            "metric_code": null,
+            "metric_name": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              "ZB007",
+              "ZB009"
+            ]
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省A市农商行",
+            "organization_code": "ORG001",
+            "organization_name": "江苏省A市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2026年1月底",
+          "resolution": "normalized",
+          "mode": "range",
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-31",
+          "granularity": "month",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "point_value",
+          "comparison_type": "none",
+          "ranking_direction": null,
+          "top_n": null,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": true,
+          "missing_fields": [],
+          "ambiguous_fields": [
+            "metric"
+          ],
+          "unresolved_fields": [],
+          "question": "“中间业务收入占营业收入比重”可能指中间业务收入、营业收入，请选择一个指标。"
+        },
+        "unsupported_reason": null
+      },
+      "result": null
+    },
+    {
+      "question_id": "TST-S-05",
+      "split": "测试集",
+      "difficulty": "简单",
+      "question": "2026年3月底，江苏省D市农商行和江苏省K市农商行谁家净利润更多？多多少？",
+      "expected_answer": "江苏省D市农商行多，105.88万元，相差4.39万元",
+      "elapsed_ms": 5818,
+      "status": "failed",
+      "message": "intent model JSON does not match the required schema",
+      "error_code": "RESPONSE_INVALID",
+      "retryable": false,
+      "intent": null,
+      "result": null
+    },
+    {
+      "question_id": "TST-S-06",
+      "split": "测试集",
+      "difficulty": "简单",
+      "question": "2026年4月底，江苏省B市农商行和江苏省H市农商行的拨备覆盖率谁更高？",
+      "expected_answer": "江苏省B市农商行（194.07%）",
+      "elapsed_ms": 3504,
+      "status": "success",
+      "message": "query executed successfully",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "2026年4月底，江苏省B市农商行和江苏省H市农商行的拨备覆盖率谁更高？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "拨备覆盖率",
+            "metric_code": "ZB015",
+            "metric_name": "拨备覆盖率",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "organization_scope": "explicit",
+        "organizations": [
+          {
+            "raw_text": "江苏省B市农商行",
+            "organization_code": "ORG002",
+            "organization_name": "江苏省B市农商行",
+            "resolution": "exact",
+            "candidates": []
+          },
+          {
+            "raw_text": "江苏省H市农商行",
+            "organization_code": "ORG008",
+            "organization_name": "江苏省H市农商行",
+            "resolution": "exact",
+            "candidates": []
+          }
+        ],
+        "time": {
+          "raw_text": "2026年4月底",
+          "resolution": "normalized",
+          "mode": "range",
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30",
+          "granularity": "month",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "ranking",
+          "comparison_type": "none",
+          "ranking_direction": "highest",
+          "top_n": 1,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": false,
+          "missing_fields": [],
+          "ambiguous_fields": [],
+          "unresolved_fields": [],
+          "question": null
+        },
+        "unsupported_reason": null
+      },
+      "result": {
+        "columns": [
+          "data_date",
+          "organization_code",
+          "organization_name",
+          "metric_code",
+          "metric_name",
+          "unit",
+          "metric_value",
+          "rank"
+        ],
+        "rows": [
+          {
+            "data_date": "2026-04-30",
+            "organization_code": "ORG002",
+            "organization_name": "江苏省B市农商行",
+            "metric_code": "ZB015",
+            "metric_name": "拨备覆盖率",
+            "unit": "%",
+            "metric_value": 194.07,
+            "rank": 1
+          }
+        ],
+        "row_count": 1,
+        "truncated": false
+      }
+    },
+    {
+      "question_id": "TST-S-07",
+      "split": "测试集",
+      "difficulty": "简单",
+      "question": "2025年7月15日，哪家农商行存款最少？",
+      "expected_answer": "江苏省H市农商行，38.01亿元",
+      "elapsed_ms": 2625,
+      "status": "needs_clarification",
+      "message": "“存款”可能指各项存款余额、对公存款余额、个人存款余额，请选择一个指标。",
+      "error_code": null,
+      "retryable": false,
+      "intent": {
+        "schema_version": "query-intent/v1",
+        "source_question": "2025年7月15日，哪家农商行存款最少？",
+        "intent_type": "data_query",
+        "metrics": [
+          {
+            "raw_text": "存款",
+            "metric_code": null,
+            "metric_name": null,
+            "resolution": "ambiguous",
+            "candidates": [
+              "ZB001",
+              "ZB003",
+              "ZB004"
+            ]
+          }
+        ],
+        "organization_scope": "all",
+        "organizations": [],
+        "time": {
+          "raw_text": "2025年7月15日",
+          "resolution": "normalized",
+          "mode": "point",
+          "start_date": "2025-07-15",
+          "end_date": "2025-07-15",
+          "granularity": "day",
+          "as_of_date": "2026-07-14"
+        },
+        "analysis": {
+          "analysis_type": "ranking",
+          "comparison_type": "none",
+          "ranking_direction": "lowest",
+          "top_n": 1,
+          "aggregation": null
+        },
+        "filters": [],
+        "filter_combination": "and",
+        "clarification": {
+          "required": true,
+          "missing_fields": [],
+          "ambiguous_fields": [
+            "metric"
+          ],
+          "unresolved_fields": [],
+          "question": "“存款”可能指各项存款余额、对公存款余额、个人存款余额，请选择一个指标。"
+        },
+        "unsupported_reason": null
+      },
+      "result": null
+    },
+    {
+      "question_id": "TST-S-08",
+      "split": "测试集",
+      "difficulty": "简单",
+      "question": "2025年10月底，资本充足率低于全省平均水平的有几家？",
+      "expected_answer": "6家",
+      "elapsed_ms": 4974,
+      "status": "failed",
+      "message": "intent model JSON does not match the required schema",
+      "error_code": "RESPONSE_INVALID",
+      "retryable": false,
+      "intent": null,
+      "result": null
+    }
+  ]
+}
